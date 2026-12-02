@@ -4,8 +4,12 @@ import json
 import websocket
 import bitstamp.client
 
+import credentials
+
 def cliente():
-    trading_client = bitstamp.client.Trading(username='999999', key='xxx', secret='xxx')
+    trading_client = bitstamp.client.Trading(username=credentials.USER, 
+                                            key=credentials.KEY,
+                                            secret=credentials.SECRET)
 
 def comprar(quantidade):
     trading_client = cliente()
