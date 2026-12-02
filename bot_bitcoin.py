@@ -7,17 +7,17 @@ import bitstamp.client
 import credentials
 
 def cliente():
-    trading_client = bitstamp.client.Trading(username=credentials.USER, 
-                                            key=credentials.KEY,
-                                            secret=credentials.SECRET)
+    return bitstamp.client.Trading(username=credentials.USER, 
+                                    key=credentials.KEY,
+                                    secret=credentials.SECRET)
 
 def comprar(quantidade):
     trading_client = cliente()
-    trading_client.buy.market.order(quantidade)
+    trading_client.buy_market_order(quantidade)
 
 def vender(quantidade):
     trading_client = cliente()
-    trading_client.sell.market.order(quantidade)
+    trading_client.sell_market_order(quantidade)
 
 def ao_abrir(ws):
     print('abriu conexao!')
@@ -37,7 +37,8 @@ def ao_fechar(ws):
     print('conexao fechou!')
 
 def erro(ws, erro):
-    print("Deu erro", repr(erro))
+    print("Deu erro")
+    print(erro)
 
 def receber_mensagens(ws, mensagem):
     mensagem = json.loads(mensagem)
