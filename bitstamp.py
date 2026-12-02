@@ -27,8 +27,7 @@ def ao_fechar(ws):
     print('conexao fechou!')
 
 def erro(ws, erro):
-    print('deu erro')
-    print(erro)
+    print("Deu erro", repr(erro))
 
 def receber_mensagens(ws, mensagem):
     mensagem = json.loads(mensagem)
